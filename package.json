@@ -1,0 +1,42 @@
+{
+  "name": "resume-zh-cn-desktop",
+  "version": "1.0.1",
+  "private": true,
+  "description": "基于 billryan/resume 的 Windows 中文简历编辑器。支持本地草稿、PDF 预览和离线导出。",
+  "license": "MIT",
+  "main": "desktop/main.mjs",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "electron .",
+    "prepare:tex": "node scripts/prepare-tex.mjs",
+    "test": "node --test",
+    "dist": "node scripts/prepare-tex.mjs && node --test && electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "7zip-bin": "5.2.0",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "org.resumezhcn.desktop",
+    "productName": "简历编辑器",
+    "executableName": "ResumeEditor",
+    "artifactName": "ResumeEditor-${version}-win-${arch}-setup.${ext}",
+    "files": ["desktop/**/*", "package.json", "LICENSE"],
+    "extraResources": [
+      { "from": ".build/texlive", "to": "texlive" },
+      { "from": ".build/template", "to": "template" }
+    ],
+    "win": { "target": "nsis", "icon": "desktop/ui/icon.png" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "installerLanguages": ["zh_CN"],
+      "language": "2052"
+    }
+  }
+}

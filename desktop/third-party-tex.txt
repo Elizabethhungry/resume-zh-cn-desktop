@@ -1,0 +1,28 @@
+Resume Editor PDF runtime, based on TeX Live 2026
+
+The base runtime is TinyTeX v2026.12.04, a Windows distribution of TeX Live.
+Resume Editor adds the TeX Live packages xeCJK, ctex, nth, and ifmtarg and
+regenerates the TeX filename database. Report application packaging issues to
+the Resume Editor distributor. The TUG and TinyTeX developers do not maintain
+this desktop application.
+
+The original TeX Live notices are included in this directory. Source code
+for the runtime binaries and the matching build scripts is available here:
+https://github.com/rstudio/tinytex-releases/releases/tag/v2026.12.04
+https://github.com/rstudio/tinytex/tree/main/tools
+https://tug.org/texlive/
+https://tug.org/svn/texlive/
+
+LaTeX package sources are available through CTAN and the TeX Live archives:
+https://ctan.org/
+https://texlive.info/tlnet-archive/2026/12/04/tlnet/archive/
+
+Template assets
+The billryan/resume template uses the MIT license included in template/LICENSE.
+https://github.com/billryan/resume
+Noto Serif CJK SC uses the SIL Open Font License in template/NotoSerifCJK-LICENSE.txt.
+https://github.com/notofonts/noto-cjk/tree/Serif2.003/Serif
+TeX Gyre Termes uses the GUST Font License.
+https://ctan.org/pkg/tex-gyre-termes
+Font Awesome 4's font uses the SIL Open Font License.
+https://github.com/FortAwesome/Font-Awesome/tree/v4.6.3

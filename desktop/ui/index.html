@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>简历编辑器</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./icon.png" width="34" height="34" alt="">
+      <span>简历编辑器</span>
+    </div>
+    <div class="top-actions">
+      <span id="save-status" class="save-status" role="status">正在打开草稿…</span>
+      <button id="retry-save" class="secondary" type="button" hidden>重试保存</button>
+      <button id="export" class="primary" type="button" disabled>导出 PDF</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="nav-heading">简历栏目</div>
+      <nav id="navigation" class="navigation" aria-label="简历栏目"></nav>
+      <details id="hidden-sections" class="restore-options restore-sections" hidden>
+        <summary>恢复栏目</summary>
+        <div id="section-restore-list" class="restore-list"></div>
+      </details>
+      <div class="local-note">草稿保存在本机</div>
+    </aside>
+
+    <section class="editor" aria-labelledby="editor-title">
+      <div class="editor-inner">
+        <div id="notice" class="notice" role="status" hidden></div>
+        <div class="editor-heading">
+          <h1 id="editor-title">个人信息</h1>
+          <div id="section-actions" class="button-row" aria-label="栏目操作"></div>
+        </div>
+        <p class="section-hint" id="section-hint"></p>
+        <div id="fields"></div>
+      </div>
+    </section>
+
+    <section class="preview" aria-labelledby="preview-title">
+      <header class="preview-header">
+        <h2 id="preview-title">PDF 预览</h2>
+        <span id="preview-status" class="preview-status" role="status">正在准备…</span>
+      </header>
+      <div id="preview-error" class="preview-error" role="alert" hidden>
+        <span id="preview-error-text"></span>
+        <button id="retry" class="secondary" type="button">重试预览</button>
+      </div>
+      <div id="preview-scroll" class="preview-scroll">
+        <div id="preview-pages" class="preview-pages" aria-label="简历 PDF 页面"></div>
+        <div id="preview-empty" class="preview-empty">
+          <div class="empty-sheet" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p>正在生成简历预览…</p>
+        </div>
+      </div>
+      <footer class="preview-footer">
+        <span class="format">A4</span>
+        <div class="pager" aria-label="PDF 翻页">
+          <button id="previous-page" class="icon-button" type="button" aria-label="上一页" title="上一页" disabled>‹</button>
+          <span id="page-number" aria-live="polite">—</span>
+          <button id="next-page" class="icon-button" type="button" aria-label="下一页" title="下一页" disabled>›</button>
+        </div>
+        <div class="zoom" aria-label="预览缩放">
+          <button id="zoom-out" class="icon-button" type="button" aria-label="缩小" title="缩小" disabled>−</button>
+          <button id="fit-page" class="fit-button" type="button" aria-label="恢复适合宽度" title="恢复适合宽度" disabled>适合宽度</button>
+          <button id="zoom-in" class="icon-button" type="button" aria-label="放大" title="放大" disabled>+</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <dialog id="samples-dialog" aria-labelledby="samples-title">
+    <form method="dialog">
+      <h2 id="samples-title">简历中还有示例内容</h2>
+      <p>以下字段仍使用模板示例。你可以返回修改，或继续导出供参考。</p>
+      <ul id="samples-list"></ul>
+      <div class="dialog-actions">
+        <button class="secondary" value="cancel" autofocus>返回修改</button>
+        <button class="primary" value="confirm">继续导出</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="remove-dialog" aria-labelledby="remove-title">
+    <form method="dialog">
+      <h2 id="remove-title">移除这条内容？</h2>
+      <p>移除后，这条内容会从草稿和 PDF 中消失。</p>
+      <div class="dialog-actions">
+        <button class="secondary" value="cancel" autofocus>保留条目</button>
+        <button class="danger" value="confirm">移除条目</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
